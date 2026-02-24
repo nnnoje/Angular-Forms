@@ -1,0 +1,111 @@
+<div class="page-wrapper">
+
+  <h2 class="form-title">Reactive Demo</h2>
+
+  <!-- CARD CONTAINER -->
+  <div class="card">
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()">
+
+      <!-- Username -->
+      <div class="form-group">
+        <label>Username</label>
+        <div class="input-col">
+          <input class="input-box" placeholder="Enter username" formControlName="username" />
+          @if (isInvalid('username')) {
+            <small class="error-msg">Username: 4–12 chars (letters/numbers/_)</small>
+          }
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label>Email</label>
+        <div class="input-col">
+          <input class="input-box" type="email" placeholder="Enter email" formControlName="email" />
+          @if (isInvalid('email')) {
+            <small class="error-msg">Enter a valid email</small>
+          }
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label>Password</label>
+        <div class="input-col">
+          <input class="input-box" type="password" placeholder="Enter password" formControlName="password" />
+          @if (isInvalid('password')) {
+            <small class="error-msg">Password: 8+ with upper, lower, number</small>
+          }
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="form-group">
+        <label>Role</label>
+        <div class="input-col">
+          <select class="input-box" formControlName="role">
+            <option value="Admin">Admin</option>
+            <option value="User">User</option>
+            <option value="Guest">Guest</option>
+          </select>
+        </div>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label class="group-label">Gender</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" formControlName="gender" value="male" /> Male
+          </label>
+          <label class="radio-label">
+            <input type="radio" formControlName="gender" value="female" /> Female
+          </label>
+          <label class="radio-label">
+            <input type="radio" formControlName="gender" value="other" /> Other
+          </label>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <label>Status</label>
+        <div class="input-col">
+          <select class="input-box" formControlName="status">
+            <option value="" disabled>Select status</option>
+            <option value="Permanent">Permanent</option>
+            <option value="Probationary">Probationary</option>
+          </select>
+          @if (isInvalid('status')) {
+            <small class="error-msg">Please select a status</small>
+          }
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="form-group">
+        <label>Comments</label>
+        <div class="input-col">
+          <textarea
+            class="input-box textarea-box"
+            placeholder="Additional notes…"
+            formControlName="comments"
+            rows="4">
+          </textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="btn-row">
+        <button class="btn" type="submit" [disabled]="form.invalid">
+          Submit
+        </button>
+      </div>
+
+    </form>
+
+  </div>
+  <!-- END CARD -->
+
+</div>

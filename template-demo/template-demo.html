@@ -1,0 +1,134 @@
+<div class="page-wrapper">
+
+  <h2 class="form-title">{{ title }}</h2>
+
+  <div class="card">
+
+    <div *ngIf="submitted" class="success-banner">
+      ✓ &nbsp; FORM SUBMITTED SUCCESSFULLY
+    </div>
+
+    <form (ngSubmit)="onSubmit()" #myForm="ngForm">
+
+      <!-- Username -->
+      <div class="form-group">
+        <label for="username">Username</label>
+        <div class="input-col">
+          <input class="input-box" type="text" id="username" name="username"
+            [(ngModel)]="username" placeholder="Enter username"
+            required minlength="3" #usernameField="ngModel">
+          <div class="error-msg" *ngIf="usernameField.invalid && usernameField.touched">
+            <span *ngIf="usernameField.errors?.['required']">Username is required.</span>
+            <span *ngIf="usernameField.errors?.['minlength']">Minimum 3 characters required.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Email -->
+      <div class="form-group">
+        <label for="email">Email</label>
+        <div class="input-col">
+          <input class="input-box" type="email" id="email" name="email"
+            [(ngModel)]="email" placeholder="Enter email"
+            required email #emailField="ngModel">
+          <div class="error-msg" *ngIf="emailField.invalid && emailField.touched">
+            <span *ngIf="emailField.errors?.['required']">Email is required.</span>
+            <span *ngIf="emailField.errors?.['email']">Enter a valid email address.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Password -->
+      <div class="form-group">
+        <label for="password">Password</label>
+        <div class="input-col">
+          <input class="input-box" type="password" id="password" name="password"
+            [(ngModel)]="password" placeholder="Enter password"
+            required minlength="6" #passwordField="ngModel">
+          <div class="error-msg" *ngIf="passwordField.invalid && passwordField.touched">
+            <span *ngIf="passwordField.errors?.['required']">Password is required.</span>
+            <span *ngIf="passwordField.errors?.['minlength']">Minimum 6 characters required.</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Role -->
+      <div class="form-group">
+        <label for="role">Role</label>
+        <div class="input-col">
+          <select class="input-box" id="role" name="role"
+            [(ngModel)]="role" required #roleField="ngModel">
+            <option value="" disabled selected>Select role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+            <option value="guest">Guest</option>
+          </select>
+          <div class="error-msg" *ngIf="roleField.invalid && roleField.touched">
+            Role is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Gender -->
+      <div class="form-group">
+        <label class="group-label">Gender</label>
+        <div class="radio-group">
+          <label class="radio-label">
+            <input type="radio" name="gender" [(ngModel)]="gender" value="male" required> Male
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="gender" [(ngModel)]="gender" value="female" required> Female
+          </label>
+          <label class="radio-label">
+            <input type="radio" name="gender" [(ngModel)]="gender" value="other" required> Other
+          </label>
+        </div>
+      </div>
+
+      <!-- Status -->
+      <div class="form-group">
+        <label for="status">Status</label>
+        <div class="input-col">
+          <select class="input-box" id="status" name="status"
+            [(ngModel)]="status" required #statusField="ngModel">
+            <option value="" disabled selected>Select status</option>
+            <option value="permanent">Permanent</option>
+            <option value="probationary">Probationary</option>
+          </select>
+          <div class="error-msg" *ngIf="statusField.invalid && statusField.touched">
+            Status is required.
+          </div>
+        </div>
+      </div>
+
+      <!-- Comments -->
+      <div class="form-group">
+        <label for="comments">Comments</label>
+        <div class="input-col">
+          <textarea class="input-box textarea-box" id="comments" name="comments"
+            [(ngModel)]="comments" placeholder="Additional notes…" rows="4">
+          </textarea>
+        </div>
+      </div>
+
+      <!-- Submit -->
+      <div class="btn-row">
+        <button class="btn" type="submit" [disabled]="!myForm.valid">Submit</button>
+      </div>
+
+    </form>
+
+    <!-- Summary -->
+    <div class="summary" *ngIf="submitted">
+      <h3>Submitted Values</h3>
+      <p><strong>Username</strong>{{ username }}</p>
+      <p><strong>Email</strong>{{ email }}</p>
+      <p><strong>Role</strong>{{ role }}</p>
+      <p><strong>Gender</strong>{{ gender }}</p>
+      <p><strong>Status</strong>{{ status }}</p>
+      <p><strong>Comments</strong>{{ comments || '—' }}</p>
+    </div>
+
+  </div>
+
+</div>
